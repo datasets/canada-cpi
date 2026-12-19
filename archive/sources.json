@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "18100004-eng.zip",
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/18100004-eng.zip",
+      "bytes": 15393668,
+      "sha256": "31f9f30aacca67a937faad2b7c63cdd69abd63722246832df97441802731613f"
+    }
+  ]
+}

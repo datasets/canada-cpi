@@ -1,0 +1,232 @@
+{
+  "name": "canada-cpi",
+  "title": "Canada consumer price index monthly since 1914",
+  "description": "Prices in Canada are about 28 times what they were in 1914. Inflation peaked at 8.1% in June 2022, the highest since early 1983 but far below the 21% of 1917 and 1920; in 1921 prices fell by 18% in a year. Canada's all-items consumer price index every month since January 1914, with annual inflation, plus the ten provinces since 1978 and the main components since 1949, from Statistics Canada.",
+  "keywords": [
+    "canada cpi",
+    "canada inflation rate history",
+    "consumer price index canada",
+    "statistics canada cpi",
+    "canada inflation by month",
+    "cpi by province canada"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "title": "Statistics Canada Open Licence (reuse including commercial, with attribution: \"Source: Statistics Canada, Table 18-10-0004-01\"), https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Statistics Canada, Table 18-10-0004-01 Consumer Price Index, monthly, not seasonally adjusted (DOI: https://doi.org/10.25318/1810000401-eng)",
+      "path": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "minRows": 1350,
+      "key": "date",
+      "maxKeyLoss": 0,
+      "resources": {
+        "data/cpi-by-province.csv": {
+          "minRows": 5700,
+          "key": [
+            "date",
+            "province"
+          ]
+        },
+        "data/cpi-components.csv": {
+          "minRows": 8300,
+          "key": [
+            "date",
+            "component"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/canada-cpi.csv",
+      "name": "canada-cpi-monthly",
+      "title": "Canada all-items CPI and annual inflation, monthly since 1914",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "cpi",
+            "type": "number",
+            "description": "Consumer Price Index, 2002 = 100 (not seasonally adjusted).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "change_from_year_earlier_pct",
+            "type": "number",
+            "description": "Change in the index from the same month a year earlier, in percent, one decimal (our calculation); empty for 1914.",
+            "unit": "%"
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/cpi-by-province.csv",
+      "name": "cpi-by-province",
+      "title": "All-items CPI by province, monthly since 1978",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "province"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "province",
+            "type": "string",
+            "description": "Province."
+          },
+          {
+            "name": "cpi",
+            "type": "number",
+            "description": "Consumer Price Index, 2002 = 100 (not seasonally adjusted).",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/cpi-components.csv",
+      "name": "cpi-components",
+      "title": "Canada CPI by major component, monthly since 1949",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "component"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "component",
+            "type": "string",
+            "description": "Major component (food, shelter, transportation and so on), or the energy and all-items excluding food and energy aggregates."
+          },
+          {
+            "name": "cpi",
+            "type": "number",
+            "description": "Consumer Price Index, 2002 = 100 (not seasonally adjusted).",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "inflation",
+      "title": "Canada's 2022 inflation peak of 8.1% was its highest since 1983, but far below the 21% of 1917 and 1920",
+      "description": "Change in Canada's consumer price index from the same month a year earlier, percent, monthly since January 1915. Prices fell through much of the 1920s and the early 1930s.",
+      "resources": [
+        "canada-cpi-monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.change_from_year_earlier_pct != null && datum.change_from_year_earlier_pct !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.change_from_year_earlier_pct)",
+            "as": "pct"
+          },
+          {
+            "calculate": "toDate(datum.date + '-01')",
+            "as": "month"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "rule",
+              "color": "#9ca3af"
+            },
+            "encoding": {
+              "y": {
+                "datum": 0
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#c2410c",
+              "strokeWidth": 1.2
+            },
+            "encoding": {
+              "x": {
+                "field": "month",
+                "type": "temporal",
+                "title": null,
+                "axis": {
+                  "format": "%Y"
+                }
+              },
+              "y": {
+                "field": "pct",
+                "type": "quantitative",
+                "title": "Annual inflation (%)"
+              },
+              "tooltip": [
+                {
+                  "field": "date",
+                  "title": "Month"
+                },
+                {
+                  "field": "pct",
+                  "title": "Inflation (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
