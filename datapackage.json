@@ -180,7 +180,11 @@
           {
             "mark": {
               "type": "rule",
-              "color": "#9ca3af"
+              "color": "#8b929d",
+              "strokeDash": [
+                4,
+                4
+              ]
             },
             "encoding": {
               "y": {
@@ -191,7 +195,7 @@
           {
             "mark": {
               "type": "line",
-              "color": "#c2410c",
+              "color": "#111827",
               "strokeWidth": 1.2
             },
             "encoding": {
