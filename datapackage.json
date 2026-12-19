@@ -14,7 +14,7 @@
     {
       "name": "CC-BY-4.0",
       "path": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
-      "title": "Statistics Canada Open Licence (reuse including commercial, with attribution: \"Source: Statistics Canada, Table 18-10-0004-01\"), https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+      "title": "Statistics Canada Open Licence (reuse including commercial, with attribution: \"Adapted from Statistics Canada, Table 18-10-0004-01, Consumer Price Index, monthly, not seasonally adjusted. This does not constitute an endorsement by Statistics Canada of this product.\"), https://www.statcan.gc.ca/en/terms-conditions/open-licence"
     }
   ],
   "sources": [
@@ -174,10 +174,6 @@
           {
             "calculate": "toNumber(datum.change_from_year_earlier_pct)",
             "as": "pct"
-          },
-          {
-            "calculate": "toDate(datum.date + '-01')",
-            "as": "month"
           }
         ],
         "layer": [
@@ -200,7 +196,7 @@
             },
             "encoding": {
               "x": {
-                "field": "month",
+                "field": "date",
                 "type": "temporal",
                 "title": null,
                 "axis": {

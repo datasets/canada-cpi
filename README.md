@@ -27,14 +27,14 @@ All indexes are 2002 = 100 and not seasonally adjusted, as published.
 
 ## Caveats
 
-- **Early inflation figures are coarse.** Before the 1950s the index is published to one decimal on a level near 6 to 20, so a 0.1 step moves the annual rate by up to 1.7 points. Our annual rates can differ slightly from Statistics Canada's own, which are calculated from the same rounded index.
+- **Early inflation figures are coarse.** Before 1950 the index is published to one decimal on a level near 6 to 12, so a 0.1 step moves the annual rate by up to 1.7 points.
 - **Provincial indexes compare changes, not price levels.** An index of 170 in one province and 160 in another does not mean prices are higher in the first.
 
 ## Source and licence
 
 Source: Statistics Canada, Table 18-10-0004-01, Consumer Price Index, monthly, not seasonally adjusted, https://doi.org/10.25318/1810000401-eng, full-table CSV retrieved 19 December 2026 (data to November 2026). `archive/sources.json` records the download's URL, size and sha256; `archive/18100004_MetaData.csv` is Statistics Canada's metadata for the table.
 
-Licence: Statistics Canada Open Licence (https://www.statcan.gc.ca/en/terms-conditions/open-licence), which allows any use, including commercial, with attribution. The package lists it under the CC-BY-4.0 label, the nearest equivalent on DataHub's licence list. Attribution: Source: Statistics Canada, Table 18-10-0004-01, Consumer Price Index, monthly, not seasonally adjusted.
+Licence: Statistics Canada Open Licence (https://www.statcan.gc.ca/en/terms-conditions/open-licence), which allows any use, including commercial, with attribution. The package lists it under the CC-BY-4.0 label, the nearest equivalent on DataHub's licence list. Attribution: Adapted from Statistics Canada, Table 18-10-0004-01, Consumer Price Index, monthly, not seasonally adjusted, data to November 2026. This does not constitute an endorsement by Statistics Canada of this product.
 
 ## Upkeep
 
